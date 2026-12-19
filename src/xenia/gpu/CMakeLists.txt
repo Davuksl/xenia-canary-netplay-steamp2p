@@ -11,7 +11,7 @@ else()
     ${PROJECT_SOURCE_DIR}/third_party/Vulkan-Headers/include
     ${PROJECT_SOURCE_DIR}/third_party/glslang
   )
-  target_link_libraries(xenia-gpu PUBLIC dxbc fmt glslang-spirv snappy xxhash xenia-base xenia-ui)
+  target_link_libraries(xenia-gpu PUBLIC dxbc fmt SPIRV snappy xxhash xenia-base xenia-ui)
 endif()
 xe_target_defaults(xenia-gpu)
 
@@ -32,7 +32,7 @@ if(XENIA_BUILD_MISC)
     ${PROJECT_SOURCE_DIR}/third_party/glslang
   )
   target_link_libraries(xenia-gpu-shader-compiler PRIVATE
-    dxbc fmt glslang-spirv snappy xenia-base xenia-gpu xenia-ui
+    dxbc fmt SPIRV snappy xenia-base xenia-gpu xenia-ui
   )
   if(XENIA_UI_VULKAN)
     target_link_libraries(xenia-gpu-shader-compiler PRIVATE xenia-ui-vulkan)

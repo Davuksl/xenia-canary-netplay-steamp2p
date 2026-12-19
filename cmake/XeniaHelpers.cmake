@@ -222,9 +222,16 @@ function(xe_shader_rules_spirv target shader_dir)
   set(_script "${PROJECT_SOURCE_DIR}/tools/build/compile_all_shaders_spirv.py")
   set(_bytecode_dir "${shader_dir}/bytecode/vulkan_spirv")
 
+  # Accept an explicit SDK path, or use the Vulkan SDK environment.
+  if(VULKAN_SDK)
+    string(STRIP "${VULKAN_SDK}" _vulkan_sdk)
+  else()
+    string(STRIP "$ENV{VULKAN_SDK}" _vulkan_sdk)
+  endif()
+
   add_custom_command(
     OUTPUT "${_stamp}"
-    COMMAND ${Python3_EXECUTABLE} "${_script}" "${shader_dir}" "${_bytecode_dir}" "${VULKAN_SDK}"
+    COMMAND ${Python3_EXECUTABLE} "${_script}" "${shader_dir}" "${_bytecode_dir}" "${_vulkan_sdk}"
     COMMAND ${CMAKE_COMMAND} -E touch "${_stamp}"
     DEPENDS ${_sources} "${_script}"
     COMMENT "Compiling SPIR-V shaders for ${target}..."

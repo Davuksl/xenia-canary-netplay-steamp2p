@@ -142,22 +142,19 @@ add_library(fmt STATIC
   fmt/src/os.cc
 )
 target_include_directories(fmt PUBLIC fmt/include)
-
 # ==============================================================================
 # glslang-spirv (not needed on macOS — no Vulkan/SPIR-V backend)
 # ==============================================================================
 if(NOT APPLE)
-  file(GLOB _glslang_spirv_cpp "glslang/SPIRV/*.cpp")
-  file(GLOB _glslang_spirv_h "glslang/SPIRV/*.h")
-  file(GLOB _glslang_spirv_hpp "glslang/SPIRV/*.hpp11")
-  list(FILTER _glslang_spirv_cpp EXCLUDE REGEX "GlslangToSpv\\.cpp$")
-  add_library(glslang-spirv STATIC
-    ${_glslang_spirv_cpp}
-    ${_glslang_spirv_h}
-    ${_glslang_spirv_hpp}
-    glslang/glslang/Include/visibility.h
-  )
-  target_include_directories(glslang-spirv PUBLIC glslang)
+  # Use glslang's own CMakeLists.txt to build all components including glslangValidator
+  set(ENABLE_GLSLANG_BINARIES ON)
+  set(GLSLANG_TESTS OFF)
+  set(GLSLANG_ENABLE_INSTALL OFF)
+  set(ENABLE_SPIRV ON)
+  set(ENABLE_HLSL ON)
+  set(ENABLE_OPT OFF)
+  set(ALLOW_EXTERNAL_SPIRV_TOOLS ON)
+  add_subdirectory(glslang)
 endif()
 
 # ==============================================================================

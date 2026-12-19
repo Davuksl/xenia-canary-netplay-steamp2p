@@ -6,7 +6,7 @@ target_include_directories(xenia-gpu-vulkan PRIVATE
   ${PROJECT_SOURCE_DIR}/third_party/glslang
 )
 target_link_libraries(xenia-gpu-vulkan PUBLIC
-  fmt glslang-spirv xxhash xenia-base xenia-gpu xenia-ui
+  fmt SPIRV xxhash xenia-base xenia-gpu xenia-ui
 )
 if(XENIA_UI_VULKAN)
   target_link_libraries(xenia-gpu-vulkan PUBLIC xenia-ui-vulkan)
@@ -34,7 +34,7 @@ if(XENIA_BUILD_MISC)
     xenia-apu xenia-apu-nop xenia-base xenia-core xenia-cpu
     xenia-gpu xenia-gpu-vulkan xenia-hid xenia-hid-nop
     xenia-kernel xenia-patcher xenia-ui xenia-vfs
-    aes_128 capstone fmt glslang-spirv imgui libavcodec libavutil mspack snappy xxhash
+    aes_128 capstone fmt SPIRV imgui libavcodec libavutil mspack snappy xxhash
   )
   if(XENIA_UI_VULKAN)
     target_link_libraries(xenia-gpu-vulkan-trace-viewer PRIVATE xenia-ui-vulkan)
@@ -66,7 +66,7 @@ if(XENIA_BUILD_MISC)
     xenia-apu xenia-apu-nop xenia-base xenia-core xenia-cpu
     xenia-gpu xenia-gpu-vulkan xenia-hid xenia-hid-nop
     xenia-kernel xenia-patcher xenia-ui xenia-vfs
-    aes_128 capstone fmt glslang-spirv imgui libavcodec libavutil mspack snappy xxhash
+    aes_128 capstone fmt SPIRV imgui libavcodec libavutil mspack snappy xxhash
   )
   if(XENIA_UI_VULKAN)
     target_link_libraries(xenia-gpu-vulkan-trace-dump PRIVATE xenia-ui-vulkan)

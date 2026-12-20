@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/download/v1.0.0/Xenia-Canary-Netplay-v1.0.0-Windows-x64.zip">Download for Windows x64</a></strong> /
+  <strong><a href="https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest">Download for Windows x64</a></strong> /
   <a href="docs/netplay-en.md">Multiplayer guide</a> /
   <a href="https://xenia-webservices-6cww.onrender.com/">Public lobbies</a> /
   <a href="https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest">Release notes</a>
@@ -21,7 +21,7 @@ Play supported Xbox 360 games with friends on Windows. This fork uses [Xenia Web
 
 ## Play with a friend
 
-1. **Install on both PCs.** [Download the Windows ZIP](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/download/v1.0.0/Xenia-Canary-Netplay-v1.0.0-Windows-x64.zip) and extract the entire folder. Keep `steam_net` next to `xenia_canary_netplay.exe`.
+1. **Install on both PCs.** [Open the latest release](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest), download the Windows x64 ZIP from Assets, and extract the entire folder. Keep `steam_net` next to `xenia_canary_netplay.exe`.
 2. **Sign in.** Use separate Steam accounts and separate Xbox Live-enabled Xenia profiles. Start Steam before launching Xenia. Both players need the same game and title update.
 3. **Choose a server.** In **Netplay > Settings**, select **Xbox Live** and the same API address on both PCs. The public server is `https://xenia-webservices-6cww.onrender.com/`.
 4. **Open the game.** Check **Netplay > Status** for API connectivity and **Steam: Connected**. The host creates a searchable lobby with an open slot. The guest selects the same mode and joins from the in-game session list.

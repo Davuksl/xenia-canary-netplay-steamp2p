@@ -10,7 +10,7 @@
 
 # Play Xbox 360 games with a friend
 
-[Download for Windows x64](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/download/v1.0.0/Xenia-Canary-Netplay-v1.0.0-Windows-x64.zip) / [Release notes](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest) / [Public lobbies](https://xenia-webservices-6cww.onrender.com/) / [Project overview](../README.md)
+[Download for Windows x64](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest) / [Release notes](https://github.com/Davuksl/xenia-canary-netplay-steamp2p/releases/latest) / [Public lobbies](https://xenia-webservices-6cww.onrender.com/) / [Project overview](../README.md)
 
 Xenia Web Services lists sessions. Steam P2P carries game traffic when Steam is available and the server supplies peer IDs. Direct UDP may be used as a fallback. Join through the game's multiplayer menu.
 
